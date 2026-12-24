@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ApplyMate</title>
+    <link rel="stylesheet" href="./src/popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>ApplyMate</span>
+      </div>
+      <p class="subtitle">Review supported fields before anything is filled.</p>
+      <section class="site-status" id="site-status" aria-live="polite">Checking this tab…</section>
+      <form class="unlock-form" id="unlock-form">
+        <label for="passphrase">Unlock your encrypted profile</label>
+        <input id="passphrase" type="password" autocomplete="current-password" placeholder="Vault passphrase" required />
+        <label class="remember-device"><input id="remember-device" type="checkbox" checked /> Remember this Chrome profile</label>
+        <button class="button button-primary" type="submit">Unlock</button>
+      </form>
+      <button class="button button-secondary scan-button" id="scan-button" type="button" disabled>Scan this page</button>
+      <section class="resume-panel" id="resume-panel" hidden>
+        <div class="resume-panel-heading"><span class="eyebrow">YOUR SAVED RESUMES</span><span class="resume-lock">Encrypted locally</span></div>
+        <label for="resume-select">Resume version</label>
+        <select id="resume-select" disabled></select>
+        <button class="button button-secondary" id="download-resume" type="button" disabled>Download for upload</button>
+        <p class="resume-help" id="resume-help">Download a resume, then drag it into Workday's upload area or choose it in the file picker. ApplyMate cannot attach files directly.</p>
+      </section>
+      <button class="forget-device" id="forget-device" type="button" hidden>Lock & forget this device</button>
+      <div class="message" id="message" role="status" aria-live="polite" hidden></div>
+      <section class="preview" id="preview" hidden>
+        <div class="preview-heading">
+          <div><span class="eyebrow">APPLICATION FIELDS</span><h2>Review before filling</h2></div>
+          <span class="field-count" id="field-count"></span>
+        </div>
+        <p class="safety-note">Dropdowns and radio options require exact matches. Buttons are never clicked. Sensitive and pre-filled fields are never auto-filled. Review each unknown answer below.</p>
+        <ul class="field-list" id="field-list"></ul>
+        <button class="button button-primary fill-button" id="fill-button" type="button" disabled>Fill selected fields</button>
+      </section>
+      <a class="profile-link" href="options.html" target="_blank">Open or edit your profile <span aria-hidden="true">↗</span></a>
+      <div class="privacy-note"><span aria-hidden="true">●</span> Local only · You review and submit</div>
+    </main>
+    <script type="module" src="./src/popup.ts"></script>
+  </body>
+</html>

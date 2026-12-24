@@ -1,0 +1,26 @@
+<form>
+  <label for="full-name">Legal name</label>
+  <input id="full-name" name="legalName" type="text" />
+  <label for="country">Country</label>
+  <select id="country" name="country">
+    <option value="">Choose a country</option>
+    <option value="US">United States</option>
+    <option value="CA">Canada</option>
+  </select>
+  <fieldset>
+    <legend>Work arrangement</legend>
+    <label><input type="radio" name="arrangement" value="remote" /> Remote</label>
+    <label><input type="radio" name="arrangement" value="hybrid" /> Hybrid</label>
+  </fieldset>
+  <fieldset>
+    <legend>Technical skills</legend>
+    <label><input type="checkbox" name="skills" value="TypeScript" /> TypeScript</label>
+  </fieldset>
+  <label for="existing">Portfolio URL</label>
+  <input id="existing" name="portfolio" value="https://example.test" />
+  <label for="secret">Password</label>
+  <input id="secret" type="password" />
+  <input name="hidden" type="hidden" value="hidden" />
+  <label for="disabled">Disabled field</label>
+  <input id="disabled" disabled />
+</form>

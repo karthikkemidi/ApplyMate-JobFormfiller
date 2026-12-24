@@ -1,0 +1,60 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { width: 100%; min-width: 320px; min-height: 100vh; margin: 0; color: #1b2824; background: #f7f8f5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.popup { min-height: 100vh; overflow-y: auto; padding: 19px; }
+.brand { display: flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 800; letter-spacing: -.5px; }
+.brand-mark { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 8px; color: #fff; background: #196b50; font-weight: 800; }
+.subtitle { margin: 10px 0 15px; color: #7c8780; font-size: 11px; line-height: 1.55; }
+.site-status { padding: 10px 11px; border: 1px solid #e2eae2; border-radius: 7px; color: #456a50; background: #f0f6ef; font-size: 10px; line-height: 1.5; }
+.unlock-form { display: grid; grid-template-columns: 1fr auto; gap: 7px; align-items: end; margin-top: 14px; }
+.unlock-form label { grid-column: 1 / -1; color: #526057; font-size: 10px; font-weight: 600; }
+.unlock-form input { min-width: 0; height: 36px; padding: 8px 10px; border: 1px solid #dfe6df; border-radius: 6px; outline: none; font: inherit; font-size: 11px; }
+.unlock-form .remember-device { display: flex; grid-column: 1 / -1; align-items: center; gap: 7px; color: #69756c; font-size: 9px; font-weight: 500; }
+.unlock-form .remember-device input { width: 14px; height: 14px; min-height: 14px; flex: 0 0 14px; accent-color: #196b50; }
+.unlock-form input:focus { border-color: #83ad97; box-shadow: 0 0 0 3px #1a795017; }
+.button { display: inline-flex; min-height: 35px; align-items: center; justify-content: center; padding: 0 12px; border: 1px solid transparent; border-radius: 6px; cursor: pointer; font-size: 10px; font-weight: 700; }
+.button:disabled { cursor: not-allowed; opacity: .48; }
+.button-primary { color: #fff; background: #196b50; }
+.button-primary:hover:not(:disabled) { background: #12533f; }
+.button-secondary { border-color: #dce5de; color: #315d48; background: #fff; }
+.scan-button { width: 100%; margin-top: 8px; }
+.resume-panel { display: grid; gap: 7px; margin-top: 10px; padding: 11px; border: 1px solid #e2eae2; border-radius: 7px; background: #fff; }
+.resume-panel-heading { display: flex; justify-content: space-between; align-items: center; }
+.resume-lock { color: #89938d; font-size: 8px; }
+.resume-panel > label { color: #526057; font-size: 9px; font-weight: 600; }
+.resume-panel select { width: 100%; min-height: 34px; padding: 7px 9px; border: 1px solid #dfe6df; border-radius: 6px; color: #344039; background: #fff; font: inherit; font-size: 10px; }
+.resume-panel .button { width: 100%; }
+.resume-help { margin: 0; color: #7d8980; font-size: 8px; line-height: 1.5; }
+.forget-device { display: block; margin: 9px auto 0; padding: 5px 8px; border: 0; color: #7d8980; background: transparent; cursor: pointer; font: inherit; font-size: 9px; text-decoration: underline; text-underline-offset: 2px; }
+.message { position: fixed; z-index: 20; bottom: 14px; left: 50%; max-width: calc(100vw - 28px); padding: 9px 12px; transform: translateX(-50%); border: 1px solid #d9e8db; border-radius: 8px; color: #315d48; background: #fff; box-shadow: 0 8px 24px #183d281a; font-size: 12px; line-height: 1.45; text-wrap: pretty; }
+.message-error { border-color: #f0d6d0; color: #a6453a; background: #fffaf9; }
+.preview { margin-top: 13px; padding-top: 13px; border-top: 1px solid #e6eae5; }
+.preview-heading { display: flex; align-items: center; justify-content: space-between; }
+.eyebrow { color: #849088; font-size: 8px; font-weight: 700; letter-spacing: .9px; }
+.preview-heading h2 { margin: 4px 0 0; font-size: 14px; letter-spacing: -.2px; }
+.field-count { color: #6f7d73; font-size: 9px; }
+.safety-note { margin: 9px 0; padding: 8px 9px; border-radius: 6px; color: #66776a; background: #eff4ee; font-size: 9px; line-height: 1.5; }
+.field-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.field-item { position: relative; min-width: 0; padding: 9px 10px; border: 1px solid #e6eae5; border-radius: 7px; background: #fff; }
+.field-ready { border-color: #d9e8db; }
+.field-sensitive { border-color: #efdfd9; background: #fffaf8; }
+.field-title { display: flex; min-width: 0; align-items: center; gap: 8px; }
+.field-title strong { overflow: hidden; color: #344039; font-size: 10px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.control-type { flex: 0 0 auto; padding: 3px 5px; border-radius: 4px; color: #8b958e; background: #f3f5f2; font-size: 8px; text-transform: uppercase; }
+.field-options, .field-reason { margin: 5px 0 0; color: #7d8980; font-size: 9px; line-height: 1.5; overflow-wrap: anywhere; }
+.field-reason { color: #5d6c61; }
+.field-sensitive .field-reason { color: #9e5a4b; }
+.field-select { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; color: #356a49; font-size: 9px; font-weight: 600; cursor: pointer; }
+.field-select input { accent-color: #196b50; }
+.field-badge { display: inline-block; margin-top: 6px; color: #7e8982; font-size: 8px; text-transform: capitalize; }
+.answer-review { display: grid; gap: 7px; margin-top: 9px; padding-top: 8px; border-top: 1px solid #ecefea; }
+.answer-review label { display: grid; gap: 4px; color: #69756c; font-size: 9px; font-weight: 600; }
+.answer-review input, .answer-review select { width: 100%; min-width: 0; min-height: 31px; padding: 6px 8px; border: 1px solid #e0e6df; border-radius: 5px; color: #344039; background: #fff; font: inherit; font-size: 9px; }
+.answer-review-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.answer-review .button { width: 100%; min-height: 36px; padding: 0 7px; font-size: 9px; }
+.answer-review-hint { margin: 0; color: #879189; font-size: 8px; line-height: 1.5; }
+.fill-button { width: 100%; margin-top: 10px; }
+.profile-link { display: block; margin: 14px 0 0; color: #39704e; font-size: 10px; font-weight: 600; text-align: center; text-decoration: none; }
+.profile-link:hover { color: #12533f; }
+.privacy-note { margin-top: 11px; color: #89938d; font-size: 9px; text-align: center; }
+.privacy-note span { margin-right: 5px; color: #4c9b70; font-size: 7px; }

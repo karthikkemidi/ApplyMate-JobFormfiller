@@ -1,0 +1,42 @@
+{
+  "id": "fixture-profile",
+  "fullName": "Jordan Lee",
+  "email": "jordan@example.com",
+  "phone": "+1 415 555 0123",
+  "location": {
+    "city": "San Francisco",
+    "region": "California",
+    "country": "United States"
+  },
+  "education": [
+    {
+      "id": "education-1",
+      "institution": "Example University",
+      "credential": "Bachelor of Science",
+      "fieldOfStudy": "Computer Science",
+      "startDate": "Aug 2018",
+      "endDate": "May 2022",
+      "details": "Graduated with honors."
+    }
+  ],
+  "experience": [
+    {
+      "id": "experience-1",
+      "employer": "Example Company",
+      "title": "Software Engineer",
+      "location": "San Francisco, CA",
+      "startDate": "Jun 2022",
+      "endDate": "Present",
+      "details": "Built internal tools."
+    }
+  ],
+  "skills": ["TypeScript", "Accessibility"],
+  "links": [
+    {
+      "id": "link-1",
+      "label": "Portfolio",
+      "url": "https://example.com"
+    }
+  ],
+  "updatedAt": "2026-12-22T12:00:00.000Z"
+}
