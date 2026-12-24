@@ -76,7 +76,7 @@ deviceSession.addEventListener('message', (event: MessageEvent<unknown>) => {
   updateScanAvailability();
   if (lockTimer !== undefined) window.clearTimeout(lockTimer);
   lockTimer = undefined;
-  showMessage('Vault locked from another ApplyMate page.');
+  showMessage('Vault locked from another Application Autofiller page.');
 });
 unlockForm.addEventListener('submit', (event) => {
   event.preventDefault();
@@ -106,7 +106,7 @@ document.addEventListener('keydown', resetIdleLock);
 
 async function initialize(): Promise<void> {
   if (typeof chrome === 'undefined' || !chrome.tabs || !chrome.scripting) {
-    status.textContent = 'Open ApplyMate from the installed Chrome extension to scan the current web page.';
+    status.textContent = 'Open Application Autofiller from the installed Chrome extension to scan the current web page.';
     unlockForm.hidden = true;
     scanButton.hidden = true;
     return;
@@ -210,7 +210,7 @@ async function scanPage(): Promise<void> {
     const tab = await getCurrentTab();
     if (contextVersion !== tabContextVersion) return;
     if (!await pagePermission) {
-      throw new Error('Chrome did not grant access to this site. Allow ApplyMate access in the browser prompt to scan it.');
+      throw new Error('Chrome did not grant access to this site. Allow Application Autofiller access in the browser prompt to scan it.');
     }
     activeTabUrl = tab.url;
     scanButton.disabled = true;
@@ -238,7 +238,7 @@ async function scanPage(): Promise<void> {
     const scanMessage = decisions.length
       ? `Review every suggestion. Nothing has been filled yet.${customCount ? ` ${customCount} custom dropdown or control(s) need manual entry.` : ''}`
       : customCount
-        ? `No supported native fields found. This page has ${customCount} custom dropdown or control(s) that ApplyMate cannot safely read yet.`
+        ? `No supported native fields found. This page has ${customCount} custom dropdown or control(s) that Application Autofiller cannot safely read yet.`
         : 'No supported visible fields were found on this page.';
     showMessage(scanMessage, decisions.length === 0 && customCount > 0);
   } catch (error) {
@@ -301,7 +301,7 @@ async function getCurrentTab(): Promise<{ id: number; url: string }> {
   if (activeTabId === undefined) throw new Error('No active tab is available.');
   const tab = await chrome.tabs.get(activeTabId);
   if (tab.id === undefined || !tab.url || !isScannablePageUrl(tab.url)) {
-    throw new Error('ApplyMate scans regular HTTP or HTTPS webpages only. Browser-internal and protected pages cannot be scanned.');
+    throw new Error('Application Autofiller scans regular HTTP or HTTPS webpages only. Browser-internal and protected pages cannot be scanned.');
   }
   return { id: tab.id, url: tab.url };
 }
@@ -358,7 +358,7 @@ function setActiveTab(tab?: chrome.tabs.Tab): void {
   tabContextVersion += 1;
   clearScannedPage();
   if (activeTabUrl && isScannablePageUrl(activeTabUrl)) {
-    status.textContent = 'Webpage ready. Scan when you want; ApplyMate only reads visible form controls.';
+    status.textContent = 'Webpage ready. Scan when you want; Application Autofiller only reads visible form controls.';
   } else {
     status.textContent = 'This browser page is protected or unsupported. Try a regular HTTP or HTTPS webpage.';
   }
@@ -413,7 +413,7 @@ function renderSavedResumes(): void {
   resumeSelect.disabled = false;
   resumeSelect.value = unlockedVault.data.activeResumeId || resumes[0]!.id;
   downloadResumeButton.disabled = false;
-  resumeHelp.textContent = 'Download a resume, then drag it into the employer upload area or choose it in the file picker. ApplyMate cannot attach files directly.';
+  resumeHelp.textContent = 'Download a resume, then drag it into the employer upload area or choose it in the file picker. Application Autofiller cannot attach files directly.';
 }
 
 async function downloadSelectedResume(): Promise<void> {
@@ -717,7 +717,7 @@ function recoverFromVaultConflict(): void {
   scanButton.disabled = true;
   if (lockTimer !== undefined) window.clearTimeout(lockTimer);
   lockTimer = undefined;
-  showMessage('The vault changed in another ApplyMate window. Your answer was not saved. Unlock again to load the latest vault.', true);
+  showMessage('The vault changed in another Application Autofiller window. Your answer was not saved. Unlock again to load the latest vault.', true);
 }
 
 function resetIdleLock(): void {
@@ -747,6 +747,6 @@ function errorMessage(error: unknown): string {
 
 function requireElement<T extends Element>(selector: string): T {
   const element = document.querySelector<T>(selector);
-  if (!element) throw new Error(`ApplyMate could not find ${selector}.`);
+  if (!element) throw new Error(`Application Autofiller could not find ${selector}.`);
   return element;
 }

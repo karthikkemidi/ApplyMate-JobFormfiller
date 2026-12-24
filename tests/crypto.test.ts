@@ -83,7 +83,7 @@ describe('encrypted vault and backup', () => {
   });
 
   it('rejects unsupported or malformed backup envelopes before decryption', () => {
-    expect(() => parseBackup('{not json')).toThrow('This file is not a valid ApplyMate backup.');
+    expect(() => parseBackup('{not json')).toThrow('This file is not a valid Application Autofiller backup.');
     expect(() => parseBackup(JSON.stringify({ format: 'other', version: 1 })))
       .toThrow('Backup format or encryption parameters are unsupported.');
   });

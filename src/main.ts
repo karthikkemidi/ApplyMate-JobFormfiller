@@ -63,7 +63,7 @@ deviceSession.addEventListener('message', (event: MessageEvent<unknown>) => {
   void loadVault().then((envelope) => {
     storedEnvelope = envelope;
     render();
-    showMessage(null, 'Vault locked from another ApplyMate page.');
+    showMessage(null, 'Vault locked from another Application Autofiller page.');
   }).catch((error: unknown) => renderFatal(error));
 });
 
@@ -117,7 +117,7 @@ function renderGate(hasVault: boolean): void {
         ${renderRestoreSection()}
         <p class="privacy-footnote"><span aria-hidden="true">●</span> Encrypted locally · No account · No network access</p>
       </main>
-      <p class="gate-caption">Your profile belongs to you. ApplyMate never submits an application.</p>
+      <p class="gate-caption">Your profile belongs to you. Application Autofiller never submits an application.</p>
     </div>`;
 }
 
@@ -138,7 +138,7 @@ function renderCreateForm(): string {
     <form id="create-form" class="stack-form">
       <label for="new-passphrase">Create a vault passphrase</label>
       <input id="new-passphrase" name="passphrase" type="password" autocomplete="new-password" minlength="6" required />
-      <p class="field-hint">Use at least 6 characters. ApplyMate remembers this Chrome profile by default; the passphrase is still needed to restore an encrypted backup.</p>
+      <p class="field-hint">Use at least 6 characters. Application Autofiller remembers this Chrome profile by default; the passphrase is still needed to restore an encrypted backup.</p>
       <label for="confirm-passphrase">Confirm passphrase</label>
       <input id="confirm-passphrase" name="confirmPassphrase" type="password" autocomplete="new-password" minlength="6" required />
       <button class="button button-primary" type="submit">Create my private vault <span aria-hidden="true">→</span></button>
@@ -216,7 +216,7 @@ function renderProfile(data: VaultData): void {
               <div class="readiness-label"><span>Profile details</span><strong>${profileReadiness(profile)}%</strong></div>
               <div class="next-step"><span class="next-step-icon">02</span><span><small>INCLUDED</small><strong>Answer memory & review</strong></span></div>
             </section>
-            <section class="side-card privacy-card"><div class="privacy-icon">✳</div><h3>Your information stays yours.</h3><p>Your profile is encrypted before it is saved. ApplyMate does not send your information to a server.</p><a href="#backup">Manage your backup <span aria-hidden="true">→</span></a></section>
+            <section class="side-card privacy-card"><div class="privacy-icon">✳</div><h3>Your information stays yours.</h3><p>Your profile is encrypted before it is saved. Application Autofiller does not send your information to a server.</p><a href="#backup">Manage your backup <span aria-hidden="true">→</span></a></section>
             <section class="side-card danger-card"><div><h3>Delete local data</h3><p>Permanently remove your encrypted vault from this browser.</p></div><button class="button button-danger-outline" type="button" data-action="delete-vault">Delete</button></section>
           </aside>
         </div>
@@ -241,7 +241,7 @@ function renderProfile(data: VaultData): void {
             </details>
           </div>
         </section>
-        <footer class="page-footer">ApplyMate <span>·</span> Your next step, on your terms.</footer>
+        <footer class="page-footer">Application Autofiller <span>·</span> Your next step, on your terms.</footer>
       </main>
     </div>`;
   hydrateProfileForm(profile);
@@ -475,7 +475,7 @@ async function handleSubmit(form: HTMLFormElement): Promise<void> {
         previousPreview.replaceChildren();
       }
       const file = data.get('backupFile');
-      if (!(file instanceof File)) throw new Error('Choose an ApplyMate backup file.');
+      if (!(file instanceof File)) throw new Error('Choose an Application Autofiller backup file.');
       if (file.size > MAX_BACKUP_BYTES) throw new Error(`Backup files must be ${Math.round(MAX_BACKUP_BYTES / (1024 * 1024))} MB or smaller.`);
       const envelope = parseBackup(await file.text());
       const restored = await unlockVault(envelope, String(data.get('passphrase') ?? ''));
@@ -507,7 +507,7 @@ async function handleAction(button: HTMLElement): Promise<void> {
       return;
     }
     if (action === 'delete-vault') {
-      if (!window.confirm('Permanently delete the encrypted ApplyMate vault from this browser? This cannot be undone.')) return;
+      if (!window.confirm('Permanently delete the encrypted Application Autofiller vault from this browser? This cannot be undone.')) return;
       await deleteVault();
       deviceSession.postMessage('lock');
       storedEnvelope = null;
@@ -592,7 +592,7 @@ async function recoverFromVaultConflict(): Promise<void> {
   render();
   showMessage(
     document.querySelector('#gate-message'),
-    'The vault changed in another ApplyMate window. Your unsaved changes were not written. Unlock the latest saved vault to continue.',
+    'The vault changed in another Application Autofiller window. Your unsaved changes were not written. Unlock the latest saved vault to continue.',
     true,
   );
 }
@@ -859,7 +859,7 @@ function downloadBackup(envelope: VaultEnvelope): void {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;
-  anchor.download = `applymate-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  anchor.download = `application-autofiller-backup-${new Date().toISOString().slice(0, 10)}.json`;
   anchor.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
@@ -910,7 +910,7 @@ function resetIdleLock(): void {
 }
 
 function renderBrand(): string {
-  return `<a class="brand" href="options.html" aria-label="ApplyMate home"><span class="brand-mark">A</span><span>ApplyMate</span><span class="brand-period">.</span></a>`;
+  return `<a class="brand" href="options.html" aria-label="Application Autofiller home"><span class="brand-mark">A</span><span>Application Autofiller</span></a>`;
 }
 
 function renderFatal(error: unknown): void {
@@ -919,7 +919,7 @@ function renderFatal(error: unknown): void {
 
 function getApp(): HTMLDivElement {
   const root = document.querySelector<HTMLDivElement>('#app');
-  if (!root) throw new Error('ApplyMate could not find its application root.');
+  if (!root) throw new Error('Application Autofiller could not find its application root.');
   return root;
 }
 

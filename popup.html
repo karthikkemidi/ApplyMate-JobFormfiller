@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ApplyMate</title>
+    <title>Application Autofiller</title>
     <link rel="stylesheet" href="./src/popup.css" />
   </head>
   <body>
     <main class="popup">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">A</span>
-        <span>ApplyMate</span>
+        <span>Application Autofiller</span>
       </div>
       <p class="subtitle">Review supported fields before anything is filled.</p>
       <section class="site-status" id="site-status" aria-live="polite">Checking this tab…</section>
@@ -26,7 +26,7 @@
         <label for="resume-select">Resume version</label>
         <select id="resume-select" disabled></select>
         <button class="button button-secondary" id="download-resume" type="button" disabled>Download for upload</button>
-        <p class="resume-help" id="resume-help">Download a resume, then drag it into Workday's upload area or choose it in the file picker. ApplyMate cannot attach files directly.</p>
+        <p class="resume-help" id="resume-help">Download a resume, then drag it into the employer's upload area or choose it in the file picker. Application Autofiller cannot attach files directly.</p>
       </section>
       <button class="forget-device" id="forget-device" type="button" hidden>Lock & forget this device</button>
       <div class="message" id="message" role="status" aria-live="polite" hidden></div>

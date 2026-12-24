@@ -11,7 +11,7 @@ let databasePromise: Promise<IDBDatabase> | undefined;
 
 export class VaultConflictError extends Error {
   constructor() {
-    super('The vault changed in another ApplyMate window. Your changes were not saved.');
+    super('The vault changed in another Application Autofiller window. Your changes were not saved.');
     this.name = 'VaultConflictError';
   }
 }
@@ -117,7 +117,7 @@ function openDatabase(): Promise<IDBDatabase> {
     };
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error ?? new Error('Could not open the local vault.'));
-    request.onblocked = () => reject(new Error('Close other ApplyMate tabs to open the local vault.'));
+    request.onblocked = () => reject(new Error('Close other Application Autofiller tabs to open the local vault.'));
   });
 
   databasePromise = pending;

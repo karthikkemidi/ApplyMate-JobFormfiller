@@ -42,7 +42,7 @@ export function renderResumePanel(resumes: ResumeRecord[], activeResumeId: strin
     ? resumes.map((resume) => renderResume(resume, resume.id === activeResumeId)).join('')
     : '<p class="empty-state">No resumes saved. Add a PDF or DOCX; it is encrypted locally.</p>';
   return `<section class="data-panel" id="resumes">
-    <div class="data-panel-heading"><div><span class="step-label">RESUME VERSIONS</span><h2>Your resumes</h2><p>Store multiple local versions. ApplyMate will never attach a file automatically.</p></div><span class="count-pill">${resumes.length} / 5</span></div>
+    <div class="data-panel-heading"><div><span class="step-label">RESUME VERSIONS</span><h2>Your resumes</h2><p>Store multiple local versions. Application Autofiller will never attach a file automatically.</p></div><span class="count-pill">${resumes.length} / 5</span></div>
     <div class="data-list">${records}</div>
     <details class="editor-details">
       <summary>＋ Add a resume file</summary>
@@ -55,7 +55,7 @@ export function renderResumePanel(resumes: ResumeRecord[], activeResumeId: strin
         <button class="button button-primary" type="submit">Encrypt and save resume</button>
       </form>
     </details>
-    <p class="panel-note">To upload on an employer site, download the chosen resume and select it in that site's file picker. Browser security prevents ApplyMate from selecting files for you.</p>
+    <p class="panel-note">To upload on an employer site, download the chosen resume and select it in that site's file picker. Browser security prevents Application Autofiller from selecting files for you.</p>
   </section>`;
 }
 

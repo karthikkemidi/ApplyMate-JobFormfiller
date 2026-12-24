@@ -148,7 +148,7 @@ export function parseBackup(text: string): VaultEnvelope {
   try {
     value = JSON.parse(text) as unknown;
   } catch {
-    throw new Error('This file is not a valid ApplyMate backup.');
+    throw new Error('This file is not a valid Application Autofiller backup.');
   }
   assertVaultEnvelope(value);
   return value;

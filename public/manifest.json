@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "ApplyMate",
+  "name": "Application Autofiller",
   "version": "0.1.0",
-  "description": "A private, local-first job application assistant.",
+  "description": "A private, local-first job application autofiller.",
   "minimum_chrome_version": "116",
   "permissions": [
     "activeTab",
@@ -14,7 +14,7 @@
     "https://*/*"
   ],
   "action": {
-    "default_title": "Open ApplyMate"
+    "default_title": "Open Application Autofiller"
   },
   "background": {
     "service_worker": "background.js"
